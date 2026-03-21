@@ -1,65 +1,56 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-6">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-1/4 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/4 blur-[120px]" />
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-accent/20 to-transparent" />
+      </div>
+
+      <div className="relative z-10 flex max-w-2xl flex-col items-center text-center">
+        <p className="animate-fade-in stagger-1 mb-6 text-xs font-medium uppercase tracking-[0.3em] text-accent opacity-0">
+          A keepsake for generations
+        </p>
+
+        <h1 className="animate-fade-in stagger-2 font-serif text-5xl leading-[1.15] font-light tracking-tight text-foreground opacity-0 sm:text-6xl md:text-7xl">
+          Every family has a story{" "}
+          <span className="italic text-accent">worth saving.</span>
+        </h1>
+
+        <p className="animate-fade-in stagger-3 mt-8 max-w-lg text-lg leading-relaxed text-muted opacity-0">
+          GrandStory uses AI to interview your loved ones and turn their
+          memories into a beautiful digital keepsake.
+        </p>
+
+        <Link
+          href="/start"
+          className="animate-fade-in stagger-4 group mt-12 inline-flex items-center gap-3 rounded-full border border-accent/30 bg-accent/10 px-8 py-4 text-sm font-medium tracking-wide text-accent opacity-0 transition-all duration-300 hover:border-accent/60 hover:bg-accent/20 hover:shadow-[0_0_30px_-5px_var(--accent)]"
+        >
+          Start a Story
+          <svg
+            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </svg>
+        </Link>
+
+        <div className="animate-fade-in stagger-5 mt-20 flex items-center gap-8 text-xs text-muted/60 opacity-0">
+          <span>No sign-up needed</span>
+          <span className="h-1 w-1 rounded-full bg-muted/40" />
+          <span>Free to use</span>
+          <span className="h-1 w-1 rounded-full bg-muted/40" />
+          <span>5-minute interview</span>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
