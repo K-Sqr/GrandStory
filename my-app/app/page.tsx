@@ -8,44 +8,66 @@ export default function Home() {
       {/* ─────────────────────────────────────────
           HERO
       ───────────────────────────────────────── */}
-      <section className="relative flex min-h-[calc(100vh-65px)] flex-col items-center justify-center overflow-hidden px-6 text-center">
+      <section className="relative min-h-[calc(100vh-65px)] overflow-hidden">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute left-1/2 top-1/2 h-[600px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/5 blur-[160px]" />
+          <div className="absolute left-1/4 top-1/2 h-[500px] w-[600px] -translate-y-1/2 rounded-full bg-accent/5 blur-[140px]" />
         </div>
 
-        <div className="relative z-10 flex max-w-3xl flex-col items-center">
-          {/* Hackathon badge */}
-          <div className="animate-fade-in stagger-1 mb-8 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 opacity-0">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-sm bg-accent text-[9px] font-bold text-white">⚡</span>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Northland Hackathon
-            </span>
+        <div className="relative z-10 mx-auto flex h-full min-h-[calc(100vh-65px)] max-w-7xl flex-col items-center gap-12 px-6 py-16 lg:flex-row lg:items-center lg:gap-16 lg:py-0">
+
+          {/* Left — text */}
+          <div className="flex flex-1 flex-col items-start text-left">
+            {/* Hackathon badge */}
+            <div className="animate-fade-in stagger-1 mb-8 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 opacity-0">
+              <img src="https://umsousercontent.com/lib_QhiHnpUEVZqhzVmX/fe2kie0zzmyxd029.png" alt="" className="h-4 w-4 rounded-sm object-contain" />
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                Northland Hackathon
+              </span>
+            </div>
+
+            <h1 className="animate-fade-in stagger-2 font-serif text-5xl font-light leading-[1.1] tracking-tight text-foreground opacity-0 sm:text-6xl xl:text-7xl">
+              Every family has a story{" "}
+              <em className="not-italic text-accent">worth saving.</em>
+            </h1>
+
+            <p className="animate-fade-in stagger-3 mt-8 max-w-lg text-xl leading-relaxed text-muted opacity-0">
+              GrandStory uses AI to interview your loved ones and turn their
+              memories into a beautiful, permanent keepsake — in just 5 minutes.
+            </p>
+
+            <div className="animate-fade-in stagger-4 mt-12 flex flex-col items-start gap-4 opacity-0 sm:flex-row sm:items-center">
+              <Link
+                href="/start"
+                className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-accent-light hover:shadow-[0_12px_40px_-8px_rgba(77,110,44,0.5)]"
+              >
+                Try the Live Demo
+                <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+              <span className="text-sm text-muted">No account · Free · 5 min</span>
+            </div>
           </div>
 
-          <h1 className="animate-fade-in stagger-2 font-serif text-5xl font-light leading-[1.1] tracking-tight text-foreground opacity-0 sm:text-6xl md:text-7xl">
-            Every family has a story{" "}
-            <em className="not-italic text-accent">worth saving.</em>
-          </h1>
-
-          <p className="animate-fade-in stagger-3 mt-8 max-w-xl text-xl leading-relaxed text-muted opacity-0">
-            GrandStory uses AI to interview your loved ones and turn their
-            memories into a beautiful, permanent keepsake — in just 5 minutes.
-          </p>
-
-          <div className="animate-fade-in stagger-4 mt-12 flex flex-col items-center gap-4 opacity-0 sm:flex-row">
-            <Link
-              href="/start"
-              className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:bg-accent-light hover:shadow-[0_12px_40px_-8px_rgba(77,110,44,0.5)]"
-            >
-              Try the Live Demo
-              <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </Link>
-            <span className="text-sm text-muted">No account · Free · 5 min</span>
+          {/* Right — hero image */}
+          <div className="animate-fade-in stagger-3 relative flex-1 opacity-0 lg:max-w-[52%]">
+            {/* Decorative bg blob behind image */}
+            <div className="absolute -inset-6 rounded-[2rem] bg-accent/6 blur-2xl" />
+            <div className="relative overflow-hidden rounded-2xl shadow-2xl ring-1 ring-border">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/hero-memories.png"
+                alt="Vintage family photos, letters, and keepsakes spread on a table"
+                className="h-full w-full object-cover"
+                style={{ aspectRatio: "4/3" }}
+              />
+              {/* Subtle vignette at bottom to bleed into page */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-background/30 to-transparent" />
+            </div>
           </div>
         </div>
 
+        {/* Scroll hint */}
         <div className="animate-fade-in stagger-5 absolute bottom-10 left-1/2 -translate-x-1/2 opacity-0">
           <div className="flex flex-col items-center gap-2">
             <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted/50">Scroll</span>
@@ -330,7 +352,7 @@ export default function Home() {
           />
           <div className="relative z-10">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-1.5">
-              <span className="text-lg">⚡</span>
+              <img src="https://umsousercontent.com/lib_QhiHnpUEVZqhzVmX/fe2kie0zzmyxd029.png" alt="" className="h-5 w-5 object-contain" />
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Northland Hackathon · Live Demo</span>
             </div>
             <h2 className="font-serif text-4xl font-light leading-tight text-background md:text-5xl">
