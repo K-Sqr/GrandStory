@@ -9,6 +9,7 @@ interface FormData {
   relationship: string;
   origin: string;
   topics: string;
+  language: string;
 }
 
 interface TranscriptMessage {
@@ -26,6 +27,16 @@ const RELATIONSHIPS = [
   "Other",
 ];
 
+const LANGUAGES = [
+  { code: "en", label: "English" },
+  { code: "es", label: "Espa\u00f1ol" },
+  { code: "ar", label: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" },
+  { code: "so", label: "Soomaali" },
+  { code: "fr", label: "Fran\u00e7ais" },
+  { code: "zh", label: "\u4e2d\u6587" },
+  { code: "hi", label: "\u0939\u093f\u0928\u094d\u0926\u0940" },
+];
+
 export default function StartPage() {
   const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
@@ -34,6 +45,7 @@ export default function StartPage() {
     relationship: "",
     origin: "",
     topics: "",
+    language: "en",
   });
   const [callActive, setCallActive] = useState(false);
   const [callSeconds, setCallSeconds] = useState(0);
@@ -117,7 +129,18 @@ export default function StartPage() {
         }
       });
 
-      const { userName, lovedOneName, relationship, origin, topics } = formData;
+      const { userName, lovedOneName, relationship, origin, topics, language } = formData;
+      const langLabel = LANGUAGES.find((l) => l.code === language)?.label ?? "English";
+
+      const firstMessages: Record<string, string> = {
+        en: `Hi ${lovedOneName}, I'm Story. ${userName} wanted me to help capture some of your amazing memories — think of me as a friendly listener. There's no wrong answers, I just love hearing people's stories. So tell me — where did you grow up?`,
+        es: `Hola ${lovedOneName}, soy Story — un guardián de recuerdos. ${userName} quería que te ayudara a capturar algunos de tus recuerdos más increíbles. No hay respuestas incorrectas aquí, me encanta escuchar las historias de la gente. Cuéntame — ¿dónde creciste?`,
+        ar: `مرحباً ${lovedOneName}، أنا ستوري — حارس الذكريات. ${userName} أراد مني مساعدتك في حفظ بعض ذكرياتك الرائعة. لا توجد إجابات خاطئة هنا، أحب سماع قصص الناس. أخبرني — أين نشأت؟`,
+        so: `Salaan ${lovedOneName}, waxaan ahay Story — ilaaliye xusuuseed. ${userName} wuxuu doonayay inaan ku caawiyo inaad qabato xusuustaada. Jawaab khaldan ma jirto halkan, waan jeclahay inaan maqlo sheekooyin dadka. Ii sheeg — xaggee ku kortay?`,
+        fr: `Bonjour ${lovedOneName}, je suis Story — un gardien de souvenirs. ${userName} voulait que je vous aide à capturer vos merveilleux souvenirs. Il n'y a pas de mauvaises réponses ici, j'adore écouter les histoires des gens. Dites-moi — où avez-vous grandi ?`,
+        zh: `你好 ${lovedOneName}，我是 Story —— 一个记忆守护者。${userName} 希望我帮助你记录一些珍贵的回忆。这里没有错误的答案，我喜欢听人们的故事。告诉我——你在哪里长大的？`,
+        hi: `नमस्ते ${lovedOneName}, मैं Story हूँ — एक यादों का रखवाला। ${userName} चाहते थे कि मैं आपकी कुछ अद्भुत यादों को संजोने में मदद करूँ। यहाँ कोई गलत जवाब नहीं है, मुझे लोगों की कहानियाँ सुनना बहुत पसंद है। बताइए — आप कहाँ बड़े हुए?`,
+      };
 
       await vapi.start(process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID!, {
         variableValues: {
@@ -126,8 +149,9 @@ export default function StartPage() {
           relationship,
           origin: origin || "not specified",
           topics: topics || "general life stories",
+          language: langLabel,
         },
-        firstMessage: `Hi ${lovedOneName}, I'm Story — a friendly memory keeper. ${userName} wanted me to help capture some of your amazing memories. There's no wrong answers here, I just love hearing people's stories. So tell me — where did you grow up?`,
+        firstMessage: firstMessages[language] ?? firstMessages.en,
       });
     } catch (err) {
       console.error("Failed to start Vapi call:", err);
@@ -251,6 +275,26 @@ export default function StartPage() {
               {RELATIONSHIPS.map((r) => (
                 <option key={r} value={r}>
                   {r}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="language" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+              Interview language
+            </label>
+            <select
+              id="language"
+              value={formData.language}
+              onChange={(e) =>
+                setFormData({ ...formData, language: e.target.value })
+              }
+              className="w-full appearance-none rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+            >
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.label}
                 </option>
               ))}
             </select>

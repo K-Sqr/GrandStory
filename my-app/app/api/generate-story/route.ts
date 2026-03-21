@@ -41,10 +41,16 @@ Respond with this exact JSON structure:
   "timeline": [
     { "period": "Time period or age", "event": "1-2 sentence description" }
   ],
+  "emotions": [
+    { "moment": "Brief description of what was being discussed (5-10 words)", "emotion": "happy OR sad OR nostalgic OR proud OR funny" }
+  ],
   "quotes": ["3-4 direct memorable quotes from the interviewee, their exact words"],
   "wisdom": "The most powerful piece of advice or life lesson they shared",
-  "closing": "A warm one-sentence closing line that captures the spirit of their story"
+  "closing": "A warm one-sentence closing line that captures the spirit of their story",
+  "imagePrompt": "A DALL-E prompt for a warm watercolor illustration that captures the story's essence. Describe ONE specific scene or place mentioned in the interview — include setting, cultural details, atmosphere, and emotion. Do NOT include any text, words, letters, or people's faces. Example: 'Warm watercolor of a small village in Sudan at golden sunset, acacia trees lining a dusty path, warm amber light, nostalgic atmosphere'"
 }
+
+For "emotions": Identify 5-7 distinct emotional moments from the interview in chronological order. Each should capture a shift or peak in emotional tone. Use exactly one of these values: happy, sad, nostalgic, proud, funny.
 
 IMPORTANT: Only use information actually said in the interview. Do not invent facts. Keep it authentic.`,
         },
