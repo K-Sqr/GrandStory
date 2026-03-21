@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       quality: "standard",
     });
 
-    const url = response.data[0]?.url;
+    const url = response.data?.[0]?.url;
     if (!url) {
       return Response.json(
         { error: "No image generated" },

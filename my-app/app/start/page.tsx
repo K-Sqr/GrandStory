@@ -29,12 +29,12 @@ const RELATIONSHIPS = [
 
 const LANGUAGES = [
   { code: "en", label: "English" },
-  { code: "es", label: "Espa\u00f1ol" },
-  { code: "ar", label: "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" },
+  { code: "es", label: "Español" },
+  { code: "ar", label: "العربية" },
   { code: "so", label: "Soomaali" },
-  { code: "fr", label: "Fran\u00e7ais" },
-  { code: "zh", label: "\u4e2d\u6587" },
-  { code: "hi", label: "\u0939\u093f\u0928\u094d\u0926\u0940" },
+  { code: "fr", label: "Français" },
+  { code: "zh", label: "中文" },
+  { code: "hi", label: "हिन्दी" },
 ];
 
 export default function StartPage() {
@@ -55,6 +55,7 @@ export default function StartPage() {
   const vapiRef = useRef<any>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const formDataRef = useRef(formData);
+  const callIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     formDataRef.current = formData;
@@ -76,6 +77,7 @@ export default function StartPage() {
       userName: formDataRef.current.userName,
       lovedOneName: formDataRef.current.lovedOneName,
       relationship: formDataRef.current.relationship,
+      callId: callIdRef.current,
     };
 
     localStorage.setItem("grandstory-data", JSON.stringify(storyPayload));
@@ -142,7 +144,7 @@ export default function StartPage() {
         hi: `नमस्ते ${lovedOneName}, मैं Story हूँ — एक यादों का रखवाला। ${userName} चाहते थे कि मैं आपकी कुछ अद्भुत यादों को संजोने में मदद करूँ। यहाँ कोई गलत जवाब नहीं है, मुझे लोगों की कहानियाँ सुनना बहुत पसंद है। बताइए — आप कहाँ बड़े हुए?`,
       };
 
-      await vapi.start(process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID!, {
+      const webCall = await vapi.start(process.env.NEXT_PUBLIC_VAPI_ASSISTANT_ID!, {
         variableValues: {
           userName,
           lovedOneName,
@@ -153,6 +155,10 @@ export default function StartPage() {
         },
         firstMessage: firstMessages[language] ?? firstMessages.en,
       });
+
+      if (webCall?.id) {
+        callIdRef.current = webCall.id;
+      }
     } catch (err) {
       console.error("Failed to start Vapi call:", err);
       setIsConnecting(false);
@@ -180,10 +186,11 @@ export default function StartPage() {
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-6">
         <div className="flex flex-col items-center gap-8">
+          {/* Pulsing orb */}
           <div className="relative flex h-40 w-40 items-center justify-center">
-            <div className="animate-pulse-ring absolute inset-0 rounded-full border-2 border-accent/30" />
-            <div className="animate-pulse-ring absolute inset-3 rounded-full border border-accent/20 [animation-delay:0.5s]" />
-            <div className="animate-pulse-core h-20 w-20 rounded-full bg-linear-to-br from-accent/40 to-accent/10 shadow-[0_0_60px_10px_var(--accent-dark)]" />
+            <div className="animate-pulse-ring absolute inset-0 rounded-full border-2 border-accent/25" />
+            <div className="animate-pulse-ring absolute inset-3 rounded-full border border-accent/15 [animation-delay:0.5s]" />
+            <div className="animate-pulse-core h-20 w-20 rounded-full bg-linear-to-br from-accent/50 to-accent/20 shadow-[0_0_50px_8px_rgba(77,110,44,0.2)]" />
           </div>
 
           <div className="text-center">
@@ -203,7 +210,7 @@ export default function StartPage() {
 
           <button
             onClick={endCall}
-            className="mt-4 rounded-full bg-red-600/90 px-10 py-3 text-sm font-medium tracking-wide text-white transition-all duration-200 hover:bg-red-500 hover:shadow-[0_0_20px_-5px_rgba(220,38,38,0.5)]"
+            className="mt-4 rounded-full bg-red-600 px-10 py-3 text-sm font-medium tracking-wide text-white transition-all duration-200 hover:bg-red-500 hover:shadow-[0_4px_20px_-4px_rgba(220,38,38,0.4)]"
           >
             End Interview
           </button>
@@ -211,6 +218,9 @@ export default function StartPage() {
       </div>
     );
   }
+
+  const inputClass =
+    "w-full rounded-lg border border-border bg-white px-4 py-3 text-foreground placeholder:text-muted/50 focus:border-accent/60 focus:ring-2 focus:ring-accent/15 transition-colors";
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-6 py-16">
@@ -226,7 +236,7 @@ export default function StartPage() {
 
         <div className="animate-fade-in stagger-2 flex flex-col gap-5 opacity-0">
           <div>
-            <label htmlFor="userName" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+            <label htmlFor="userName" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               Your name
             </label>
             <input
@@ -236,13 +246,13 @@ export default function StartPage() {
               onChange={(e) =>
                 setFormData({ ...formData, userName: e.target.value })
               }
-              className="w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground placeholder:text-muted/50 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+              className={inputClass}
               placeholder="e.g. Sarah"
             />
           </div>
 
           <div>
-            <label htmlFor="lovedOneName" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+            <label htmlFor="lovedOneName" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               Your loved one&apos;s name
             </label>
             <input
@@ -252,13 +262,13 @@ export default function StartPage() {
               onChange={(e) =>
                 setFormData({ ...formData, lovedOneName: e.target.value })
               }
-              className="w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground placeholder:text-muted/50 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+              className={inputClass}
               placeholder="e.g. Grandma Rose"
             />
           </div>
 
           <div>
-            <label htmlFor="relationship" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+            <label htmlFor="relationship" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               Relationship
             </label>
             <select
@@ -267,7 +277,7 @@ export default function StartPage() {
               onChange={(e) =>
                 setFormData({ ...formData, relationship: e.target.value })
               }
-              className="w-full appearance-none rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+              className={inputClass + " appearance-none"}
             >
               <option value="" disabled>
                 Select relationship
@@ -281,7 +291,7 @@ export default function StartPage() {
           </div>
 
           <div>
-            <label htmlFor="language" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+            <label htmlFor="language" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               Interview language
             </label>
             <select
@@ -290,7 +300,7 @@ export default function StartPage() {
               onChange={(e) =>
                 setFormData({ ...formData, language: e.target.value })
               }
-              className="w-full appearance-none rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+              className={inputClass + " appearance-none"}
             >
               {LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
@@ -301,9 +311,9 @@ export default function StartPage() {
           </div>
 
           <div>
-            <label htmlFor="origin" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+            <label htmlFor="origin" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               Where are they from?{" "}
-              <span className="normal-case tracking-normal text-muted/50">(optional)</span>
+              <span className="normal-case tracking-normal text-muted/60 font-normal">(optional)</span>
             </label>
             <input
               id="origin"
@@ -312,15 +322,15 @@ export default function StartPage() {
               onChange={(e) =>
                 setFormData({ ...formData, origin: e.target.value })
               }
-              className="w-full rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground placeholder:text-muted/50 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+              className={inputClass}
               placeholder="e.g. Havana, Cuba"
             />
           </div>
 
           <div>
-            <label htmlFor="topics" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">
+            <label htmlFor="topics" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted">
               Topics or memories to explore{" "}
-              <span className="normal-case tracking-normal text-muted/50">(optional)</span>
+              <span className="normal-case tracking-normal text-muted/60 font-normal">(optional)</span>
             </label>
             <textarea
               id="topics"
@@ -329,7 +339,7 @@ export default function StartPage() {
               onChange={(e) =>
                 setFormData({ ...formData, topics: e.target.value })
               }
-              className="w-full resize-none rounded-lg border border-white/10 bg-surface px-4 py-3 text-foreground placeholder:text-muted/50 focus:border-accent/40 focus:outline-none focus:ring-1 focus:ring-accent/20 transition-colors"
+              className={inputClass + " resize-none"}
               placeholder="e.g. How they met grandpa, life during the war, their favorite recipes..."
             />
           </div>
@@ -337,7 +347,7 @@ export default function StartPage() {
           <button
             onClick={startCall}
             disabled={!isFormValid}
-            className="mt-3 w-full rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold tracking-wide text-background transition-all duration-200 hover:bg-accent-light hover:shadow-[0_0_30px_-5px_var(--accent)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent disabled:hover:shadow-none"
+            className="mt-3 w-full rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition-all duration-200 hover:bg-accent-light hover:shadow-[0_8px_24px_-6px_rgba(77,110,44,0.45)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent disabled:hover:shadow-none"
           >
             Begin Interview
           </button>

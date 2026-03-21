@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #f5f0eb;
-  --accent: #d4a574;
-  --accent-light: #e8c9a0;
-  --accent-dark: #b8895a;
-  --surface: #141414;
-  --surface-light: #1e1e1e;
-  --muted: #8a8278;
+  --background: #faf8f3;
+  --foreground: #1c1810;
+  --accent: #4d6e2c;
+  --accent-light: #698f3c;
+  --accent-dark: #3a5220;
+  --surface: #f2ede3;
+  --surface-light: #e8e1d4;
+  --muted: #7a6a58;
+  --border: #d6cfc2;
 }
 
 @theme inline {
@@ -20,6 +21,7 @@
   --color-surface: var(--surface);
   --color-surface-light: var(--surface-light);
   --color-muted: var(--muted);
+  --color-border: var(--border);
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
 }
@@ -40,9 +42,9 @@ body {
 }
 
 @keyframes pulse-ring {
-  0% { transform: scale(0.85); opacity: 0.6; }
-  50% { transform: scale(1.15); opacity: 0.2; }
-  100% { transform: scale(0.85); opacity: 0.6; }
+  0% { transform: scale(0.85); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 0.15; }
+  100% { transform: scale(0.85); opacity: 0.5; }
 }
 
 @keyframes pulse-core {
@@ -93,9 +95,19 @@ body {
   animation: toast-in 0.3s ease-out both;
 }
 
+@keyframes audio-bar {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1); }
+}
+
 ::selection {
   background: var(--accent);
-  color: var(--background);
+  color: #fff;
+}
+
+/* ─── Input / Select focus ring ─── */
+input:focus, select:focus, textarea:focus {
+  outline: none;
 }
 
 @media print {
@@ -166,13 +178,13 @@ body {
 
   article > header p {
     font-size: 12pt !important;
-    color: #8b7355 !important;
+    color: #4d6e2c !important;
     margin: 0 !important;
   }
 
   .print-ornament {
     text-align: center;
-    color: #c4a882;
+    color: #7a9a52;
     font-size: 10pt;
     letter-spacing: 4pt;
     margin: 16pt 0 36pt 0 !important;
@@ -182,11 +194,11 @@ body {
 
   h2 {
     font-size: 12pt !important;
-    color: #6b5a45 !important;
+    color: #4d6e2c !important;
     font-weight: 400 !important;
     letter-spacing: 0.14em !important;
     text-transform: uppercase !important;
-    border-bottom: 0.5pt solid #ddd3c4 !important;
+    border-bottom: 0.5pt solid #d6cfc2 !important;
     padding-bottom: 5pt !important;
     margin-top: 0 !important;
     margin-bottom: 14pt !important;
@@ -231,7 +243,7 @@ body {
     align-items: baseline !important;
     gap: 14pt !important;
     padding: 6pt 0 !important;
-    border-bottom: 0.25pt solid #ece6dc !important;
+    border-bottom: 0.25pt solid #e8e1d4 !important;
     margin-bottom: 0 !important;
     position: static !important;
     page-break-inside: avoid;
@@ -245,7 +257,7 @@ body {
     flex-shrink: 0 !important;
     min-width: 85pt !important;
     font-size: 8.5pt !important;
-    color: #8b7355 !important;
+    color: #4d6e2c !important;
     font-weight: 600 !important;
     text-transform: uppercase !important;
     letter-spacing: 0.06em !important;
@@ -265,7 +277,7 @@ body {
   }
 
   .emotion-connector {
-    background-color: #ddd3c4 !important;
+    background-color: #d6cfc2 !important;
   }
 
   .emotion-dot {
@@ -289,7 +301,7 @@ body {
   blockquote {
     border: none !important;
     background: none !important;
-    border-left: 2pt solid #c4a882 !important;
+    border-left: 2pt solid #4d6e2c !important;
     border-radius: 0 !important;
     padding: 3pt 0 3pt 16pt !important;
     margin: 8pt 0 8pt 0 !important;
@@ -311,7 +323,7 @@ body {
 
   .wisdom-box {
     background: none !important;
-    border: 1pt solid #c4a882 !important;
+    border: 1pt solid #4d6e2c !important;
     border-radius: 0 !important;
     padding: 20pt 28pt !important;
     margin: 0 auto !important;
@@ -335,7 +347,7 @@ body {
     text-align: center !important;
     color: #999 !important;
     font-size: 10.5pt !important;
-    border-top: 0.5pt solid #e8e2d8 !important;
+    border-top: 0.5pt solid #e8e1d4 !important;
     padding-top: 14pt !important;
     margin-top: 8pt !important;
     margin-bottom: 0 !important;
@@ -347,9 +359,9 @@ body {
     text-align: center !important;
     margin-top: 44pt !important;
     padding-top: 12pt !important;
-    border-top: 0.5pt solid #e8e2d8 !important;
+    border-top: 0.5pt solid #e8e1d4 !important;
     font-size: 7pt !important;
-    color: #c0b8ad !important;
+    color: #aaa !important;
     letter-spacing: 0.18em !important;
     text-transform: uppercase !important;
   }
@@ -362,7 +374,7 @@ body {
   }
 
   [class*="text-accent"] {
-    color: #8b7355 !important;
+    color: #4d6e2c !important;
   }
 
   [class*="text-foreground"] {
@@ -374,8 +386,8 @@ body {
   }
 
   [class*="border-accent"],
-  [class*="border-white"] {
-    border-color: #ddd3c4 !important;
+  [class*="border-foreground"] {
+    border-color: #d6cfc2 !important;
   }
 
   [class*="bg-surface"] {
