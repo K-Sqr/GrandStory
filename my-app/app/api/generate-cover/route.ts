@@ -29,10 +29,12 @@ export async function POST(request: Request) {
     }
 
     return Response.json({ url });
-  } catch (error) {
-    console.error("Cover generation error:", error);
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : "Unknown error";
+    console.error("Cover generation error:", message, error);
     return Response.json(
-      { error: "Failed to generate cover image" },
+      { error: "Failed to generate cover image", detail: message },
       { status: 500 }
     );
   }

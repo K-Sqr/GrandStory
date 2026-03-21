@@ -161,7 +161,9 @@ function StoryContent() {
           imagePrompt: data.imagePrompt,
         });
 
-        if (data.coverImageUrl) setCoverImage(data.coverImageUrl);
+        if (data.coverImageUrl && !data.coverImageUrl.includes("oaidalleapiprodscus.blob.core.windows.net")) {
+          setCoverImage(data.coverImageUrl);
+        }
         if (data.recordingUrl) {
           setAudioUrl(data.recordingUrl);
         } else if (data.callId) {
@@ -283,10 +285,10 @@ function StoryContent() {
     };
   }, [audioUrl]);
 
-  // ── Generate cover (fresh view only) ──
+  // ── Generate cover (fresh view OR shared view with no/expired image) ──
   useEffect(() => {
-    if (sharedId) return;
     if (!story?.imagePrompt) return;
+    if (coverImage) return;
 
     let cancelled = false;
     setCoverLoading(true);
@@ -296,17 +298,17 @@ function StoryContent() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ prompt: story.imagePrompt }),
     })
-      .then((res) => (res.ok ? res.json() : null))
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.statusText)))
       .then((data) => {
         if (!cancelled && data?.url) setCoverImage(data.url);
       })
-      .catch(() => {})
+      .catch((err) => console.error("Cover generation failed:", err))
       .finally(() => {
         if (!cancelled) setCoverLoading(false);
       });
 
     return () => { cancelled = true; };
-  }, [story?.imagePrompt, sharedId]);
+  }, [story?.imagePrompt, coverImage]);
 
   // ── Auto-save to backend after generation ──
   useEffect(() => {
